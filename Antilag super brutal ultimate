@@ -1,0 +1,79 @@
+-- ANTI LAG BRUTAL ULTRA SMOOTH ULTIMATE LEGENDARY
+-- LocalScript
+
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace.Terrain
+
+-- Lighting Optimizer
+pcall(function()
+	Lighting.GlobalShadows = false
+	Lighting.FogEnd = 100000
+	Lighting.Brightness = 1
+	Lighting.EnvironmentDiffuseScale = 0
+	Lighting.EnvironmentSpecularScale = 0
+end)
+
+-- Hapus efek berat
+for _,v in pairs(Lighting:GetChildren()) do
+	if v:IsA("BloomEffect")
+	or v:IsA("BlurEffect")
+	or v:IsA("SunRaysEffect")
+	or v:IsA("ColorCorrectionEffect")
+	or v:IsA("DepthOfFieldEffect")
+	or v:IsA("Atmosphere") then
+		v:Destroy()
+	end
+end
+
+-- Optimasi Workspace
+for _,obj in pairs(workspace:GetDescendants()) do
+	pcall(function()
+
+		if obj:IsA("BasePart") then
+			obj.Material = Enum.Material.SmoothPlastic
+			obj.Reflectance = 0
+
+			if not obj:IsDescendantOf(game.Players.LocalPlayer.Character or workspace) then
+				obj.CastShadow = false
+			end
+		end
+
+		if obj:IsA("Decal")
+		or obj:IsA("Texture") then
+			obj.Transparency = 1
+		end
+
+		if obj:IsA("ParticleEmitter")
+		or obj:IsA("Trail")
+		or obj:IsA("Smoke")
+		or obj:IsA("Fire")
+		or obj:IsA("Sparkles") then
+			obj.Enabled = false
+		end
+	end)
+end
+
+-- Terrain Optimizer
+pcall(function()
+	Terrain.WaterWaveSize = 0
+	Terrain.WaterWaveSpeed = 0
+	Terrain.WaterReflectance = 0
+	Terrain.WaterTransparency = 1
+end)
+
+-- Auto Anti Lag untuk objek baru
+workspace.DescendantAdded:Connect(function(obj)
+	task.wait()
+
+	pcall(function()
+		if obj:IsA("ParticleEmitter")
+		or obj:IsA("Trail")
+		or obj:IsA("Smoke")
+		or obj:IsA("Fire")
+		or obj:IsA("Sparkles") then
+			obj.Enabled = false
+		end
+	end)
+end)
+
+print("⚡ AntiLag Ultimate Activated ⚡")
